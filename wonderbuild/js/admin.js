@@ -7,7 +7,7 @@ const api = async (url, options = {}) => {
 };
 function showDashboard() { $('loginPanel').classList.add('hidden'); $('dashboard').classList.remove('hidden'); loadAll(); }
 async function checkLogin() { try { await api('/api/admin/me'); showDashboard(); } catch (_) {} }
-$('loginForm').addEventListener('submit', async e => { e.preventDefault(); $('loginError').textContent = ''; try { await api('/api/admin/login', { method: 'POST', body: JSON.stringify({ username: $('Dev-Xenno').value, password: $('Xenno-Dev.Wonderbuild.4321').value }) }); showDashboard(); } catch (err) { $('loginError').textContent = err.message; } });
+$('loginForm').addEventListener('submit', async e => { e.preventDefault(); $('loginError').textContent = ''; try { await api('/api/admin/login', { method: 'POST', body: JSON.stringify({ username: $('username').value, password: $('password').value }) }); showDashboard(); } catch (err) { $('loginError').textContent = err.message; } });
 $('logout').addEventListener('click', async () => { await api('/api/admin/logout', { method: 'POST' }); location.reload(); });
 $('newNews').addEventListener('click', () => { $('newsForm').reset(); $('newsId').value = ''; $('newsForm').classList.remove('hidden'); });
 $('cancelNews').addEventListener('click', () => $('newsForm').classList.add('hidden'));
